@@ -1,0 +1,10 @@
+@import "tailwindcss";
+.auth_section {
+  @apply h-screen bg-gray-100 flex justify-center items-center;
+}
+.auth_form {
+  @apply p-5 bg-white shadow-md min-h-[380px] w-[300px] flex  flex-col items-center justify-between rounded-md;
+}
+.auth_ttl {
+  @apply text-2xl tracking-wide font-medium;
+}
