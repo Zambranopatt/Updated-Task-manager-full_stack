@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 const Signup = () => {
+  const userRef = useRef();
   const navigate = useNavigate();
   const [input, setInput] = useState({ username: "", password: "" });
   const [error, setError] = useState("");
+
   const submitForm = async (e) => {
     e.preventDefault();
-    setInput("");
+    setInput({ username: "", password: "" });
     try {
       const response = await axios.post(
         "http://localhost:5000/api/auth/signup",
@@ -21,6 +23,7 @@ const Signup = () => {
     } catch (error) {
       if (error.response) {
         setError(error.response.data.error);
+        userRef.current.style.border = "1px solid red";
       } else {
         setError(error.message);
       }
@@ -36,6 +39,7 @@ const Signup = () => {
           </label>
           <input
             type="text"
+            ref={userRef}
             value={input.username}
             className="p-1 w-full bg-gray-100 rounded-md outline-none"
             onChange={(e) =>
@@ -50,6 +54,7 @@ const Signup = () => {
           <input
             type="password"
             placeholder="********"
+            ref={userRef}
             value={input.password}
             onChange={(e) =>
               setInput((i) => ({ ...i, password: e.target.value }))
